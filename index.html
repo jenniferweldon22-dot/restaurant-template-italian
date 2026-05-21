@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Casa Fiorella — Pasta, Wine & Wood Fire</title>
+<meta name="description" content="A neighborhood trattoria serving handmade pasta, wood-fired pizza, and Italian wines in a warm, welcoming space." />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream:     #f6efe2;
+    --cream2:    #ece2cf;
+    --paper:     #faf5e9;
+    --ink:       #2b1d10;
+    --ink2:      #4a3826;
+    --muted:     #7d6650;
+    --terra:     #b5532b;
+    --terra2:    #d97546;
+    --gold:      #b8893b;
+    --olive:     #6b6f3a;
+    --border:    #d9c9ac;
+    --border2:   #c7b48f;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .serif { font-family: 'Cormorant Garamond', serif; font-weight: 500; }
+  .script { font-family: 'Caveat', cursive; font-weight: 500; }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* Paper texture overlay using SVG noise */
+  .paper-bg {
+    position: relative;
+  }
+  .paper-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0 0.1 0 0 0 0.04 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+    pointer-events: none;
+    opacity: 0.6;
+    mix-blend-mode: multiply;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    height: 76px;
+    background: rgba(246,239,226,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 24px;
+    letter-spacing: 1.5px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-ornament {
+    color: var(--terra);
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    color: var(--ink2);
+    font-weight: 500;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--terra); }
+
+  .btn-reserve {
+    background: var(--ink);
+    color: var(--cream) !important;
+    padding: 10px 22px;
+    border-radius: 0;
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid var(--ink);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    font-family: inherit;
+    display: inline-block;
+  }
+
+  .btn-reserve:hover {
+    background: var(--terra);
+    border-color: var(--terra);
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 88vh;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: stretch;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    padding: 80px 60px 80px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Caveat', cursive;
+    font-size: 26px;
+    color: var(--terra);
+    margin-bottom: 12px;
+    transform: rotate(-2deg);
+    display: inline-block;
+    align-self: flex-start;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: clamp(56px, 8vw, 108px);
+    line-height: 0.95;
+    color: var(--ink);
+    margin-bottom: 28px;
+    letter-spacing: -1px;
+  }
+
+  h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--terra);
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--ink2);
+    max-width: 440px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+    font-weight: 400;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--terra);
+    color: var(--paper);
+    padding: 14px 28px;
+    border: 1px solid var(--terra);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    font-family: inherit;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    padding: 14px 28px;
+    border: 1px solid var(--ink);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    font-family: inherit;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .hero-meta {
+    margin-top: 60px;
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .hero-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hero-meta-item::before {
+    content: '';
+    width: 18px;
+    height: 1px;
+    background: var(--terra);
+  }
+
+  /* Hero right — illustrated visual */
+  .hero-right {
+    background: var(--terra);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-illustration {
+    width: 100%;
+    height: 100%;
+    background: var(--terra);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Plate composition using CSS */
+  .plate-wrap {
+    position: relative;
+    width: min(420px, 80%);
+    aspect-ratio: 1;
+  }
+
+  .plate-shadow {
+    position: absolute;
+    inset: 8% -2% -2% 8%;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.25);
+    filter: blur(20px);
+  }
+
+  .plate {
+    position: absolute;
+    inset: 0;
+    background: var(--paper);
+    border-radius: 50%;
+    border: 3px solid var(--cream2);
+    box-shadow: inset 0 0 0 12px var(--paper), inset 0 0 0 13px var(--cream2);
+  }
+
+  .plate-inner {
+    position: absolute;
+    inset: 18%;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Pasta swirl using border tricks */
+  .pasta {
+    width: 75%;
+    height: 75%;
+    position: relative;
+  }
+
+  .pasta-circle {
+    position: absolute;
+    border-radius: 50%;
+    border-style: solid;
+    border-color: transparent;
+    border-top-color: var(--gold);
+    border-right-color: var(--gold);
+  }
+
+  .pasta-circle.c1 { inset: 0; border-width: 8px; transform: rotate(20deg); }
+  .pasta-circle.c2 { inset: 12%; border-width: 7px; border-top-color: #d4a04a; border-right-color: #d4a04a; transform: rotate(-30deg); }
+  .pasta-circle.c3 { inset: 24%; border-width: 6px; transform: rotate(60deg); }
+  .pasta-circle.c4 { inset: 36%; border-width: 5px; border-top-color: #c89238; border-right-color: #c89238; transform: rotate(-15deg); }
+
+  .pasta-herb {
+    position: absolute;
+    background: var(--olive);
+    border-radius: 50%;
+  }
+  .pasta-herb.h1 { width: 10px; height: 10px; top: 30%; left: 25%; }
+  .pasta-herb.h2 { width: 7px; height: 7px; top: 55%; right: 20%; background: #4a5530; }
+  .pasta-herb.h3 { width: 9px; height: 9px; bottom: 28%; left: 38%; background: #7d8246; }
+  .pasta-herb.h4 { width: 6px; height: 6px; top: 25%; right: 38%; }
+
+  .pasta-tomato {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: #c34a2c;
+    border-radius: 50%;
+    box-shadow: inset -2px -2px 0 rgba(0,0,0,0.15);
+  }
+  .pasta-tomato.t1 { top: 38%; left: 50%; }
+  .pasta-tomato.t2 { bottom: 35%; right: 32%; transform: scale(0.85); }
+
+  /* Decorative stamp / wax seal */
+  .hero-stamp {
+    position: absolute;
+    top: 32px;
+    right: 32px;
+    width: 110px;
+    height: 110px;
+    border: 1.5px solid var(--cream2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cream2);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    line-height: 1.2;
+    text-align: center;
+    transform: rotate(-12deg);
+    padding: 10px;
+  }
+
+  .hero-stamp::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid var(--cream2);
+    border-radius: 50%;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 100px 40px;
+  }
+
+  .section-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .section-head {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .section-eyebrow {
+    font-family: 'Caveat', cursive;
+    font-size: 24px;
+    color: var(--terra);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1.05;
+    color: var(--ink);
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+  }
+
+  h2 em { font-style: italic; color: var(--terra); font-weight: 400; }
+
+  .section-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 19px;
+    color: var(--muted);
+    max-width: 540px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+
+  /* Decorative divider */
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 0 auto 20px;
+    color: var(--terra);
+  }
+
+  .ornament-line {
+    width: 50px;
+    height: 1px;
+    background: var(--border2);
+  }
+
+  .ornament-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+  }
+
+  /* ABOUT */
+  .about {
+    background: var(--paper);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-text h2 { text-align: left; margin-bottom: 24px; }
+  .about-text p {
+    font-size: 16px;
+    color: var(--ink2);
+    line-height: 1.85;
+    margin-bottom: 20px;
+  }
+
+  .about-text p.lead {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.5;
+    margin-bottom: 28px;
+  }
+
+  .about-sig {
+    font-family: 'Caveat', cursive;
+    font-size: 32px;
+    color: var(--terra);
+    margin-top: 20px;
+  }
+
+  .about-sig-name {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* Hero-style visual for about */
+  .about-visual {
+    position: relative;
+    aspect-ratio: 4/5;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    padding: 24px;
+    overflow: hidden;
+  }
+
+  .about-visual-inner {
+    width: 100%;
+    height: 100%;
+    background: var(--terra);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* Bowl illustration */
+  .bowl-wrap {
+    position: relative;
+    width: 75%;
+    aspect-ratio: 1;
+  }
+
+  .bowl-shadow {
+    position: absolute;
+    inset: 60% 5% 0 5%;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.25);
+    filter: blur(15px);
+  }
+
+  .bowl {
+    position: absolute;
+    inset: 20% 0 0;
+    background: var(--ink2);
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    overflow: hidden;
+  }
+
+  .bowl::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 30%;
+    background: linear-gradient(180deg, #d97546 0%, #b5532b 100%);
+  }
+
+  .bowl-rim {
+    position: absolute;
+    top: 18%;
+    left: 0; right: 0;
+    height: 18px;
+    background: var(--paper);
+    border-radius: 50%;
+    border: 2px solid var(--cream2);
+  }
+
+  .bowl-steam {
+    position: absolute;
+    left: 50%;
+    bottom: 70%;
+    width: 4px;
+    height: 60px;
+    background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.5) 50%, transparent 100%);
+    border-radius: 100px;
+    animation: steam 3s ease-in-out infinite;
+  }
+
+  .bowl-steam.s1 { transform: translateX(-30px); animation-delay: 0s; }
+  .bowl-steam.s2 { transform: translateX(0); animation-delay: 0.8s; height: 80px; }
+  .bowl-steam.s3 { transform: translateX(30px); animation-delay: 1.6s; height: 50px; }
+
+  @keyframes steam {
+    0%, 100% { opacity: 0; transform: translateX(var(--x, 0)) translateY(10px) scaleY(0.8); }
+    50% { opacity: 1; transform: translateX(var(--x, 0)) translateY(-10px) scaleY(1); }
+  }
+
+  /* MENU */
+  .menu {
+    background: var(--cream);
+  }
+
+  .menu-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+
+  .menu-tab {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    padding: 8px 22px;
+    background: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all 0.2s;
+    font-style: italic;
+  }
+
+  .menu-tab:hover { color: var(--ink); }
+
+  .menu-tab.active {
+    color: var(--terra);
+    border-color: var(--border2);
+    background: var(--paper);
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px 80px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .menu-item {
+    border-bottom: 1px dashed var(--border2);
+    padding-bottom: 20px;
+  }
+
+  .menu-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+
+  .menu-item-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--ink);
+    flex: 1;
+  }
+
+  .menu-item-name .tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    background: var(--olive);
+    color: var(--cream);
+    padding: 2px 6px;
+    border-radius: 100px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    vertical-align: middle;
+    margin-left: 6px;
+    font-weight: 600;
+  }
+
+  .menu-item-name .tag.v { background: var(--terra); }
+
+  .menu-item-dots {
+    flex: 1;
+    border-bottom: 1px dotted var(--border2);
+    margin-bottom: 6px;
+    min-width: 30px;
+  }
+
+  .menu-item-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--terra);
+    white-space: nowrap;
+  }
+
+  .menu-item-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .menu-note {
+    text-align: center;
+    margin-top: 56px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  /* GALLERY */
+  .gallery {
+    background: var(--paper);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .gallery-tile {
+    aspect-ratio: 1;
+    position: relative;
+    overflow: hidden;
+    background: var(--cream2);
+    border: 1px solid var(--border);
+    transition: transform 0.3s;
+  }
+
+  .gallery-tile:hover { transform: scale(1.02); }
+
+  .gallery-tile.wide { grid-column: span 2; aspect-ratio: 2/1; }
+
+  /* SVG-based illustrated tiles */
+  .tile-1 { background: linear-gradient(135deg, #d97546 0%, #b5532b 100%); }
+  .tile-2 { background: linear-gradient(135deg, var(--olive) 0%, #4a5530 100%); }
+  .tile-3 { background: linear-gradient(135deg, #c89238 0%, #8a6020 100%); }
+  .tile-4 { background: linear-gradient(135deg, var(--ink2) 0%, var(--ink) 100%); }
+  .tile-5 { background: linear-gradient(135deg, #a8351a 0%, #6e2410 100%); }
+
+  .tile-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 22px;
+    letter-spacing: 1px;
+    text-align: center;
+    padding: 16px;
+    line-height: 1.2;
+  }
+
+  .tile-content::after {
+    content: '';
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 24px;
+    height: 1px;
+    background: rgba(255,255,255,0.5);
+  }
+
+  /* HOURS & LOCATION */
+  .info-section {
+    background: var(--ink);
+    color: var(--cream);
+    position: relative;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 60px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .info-block h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--terra2);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .info-block p, .info-block li {
+    font-size: 15px;
+    color: var(--cream2);
+    line-height: 1.85;
+  }
+
+  .hours-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .hours-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px dotted rgba(217,201,172,0.2);
+  }
+
+  .hours-list .day {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--cream);
+  }
+
+  .hours-list .time {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--cream2);
+  }
+
+  .hours-list .closed {
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .info-block address {
+    font-style: normal;
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--cream2);
+    margin-bottom: 16px;
+  }
+
+  .info-block address strong {
+    color: var(--cream);
+    font-weight: 500;
+  }
+
+  .info-link {
+    color: var(--terra2);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 500;
+    display: inline-block;
+    border-bottom: 1px solid var(--terra2);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .info-link:hover { color: var(--cream); border-color: var(--cream); }
+
+  /* RESERVE / CONTACT */
+  .reserve {
+    background: var(--cream);
+  }
+
+  .reserve-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    max-width: 1080px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  .reserve-left h2 { text-align: left; margin-bottom: 24px; }
+  .reserve-left .section-sub { text-align: left; margin: 0 0 32px 0; }
+
+  .reserve-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 28px;
+    color: var(--ink);
+    line-height: 1.4;
+    padding-left: 24px;
+    border-left: 2px solid var(--terra);
+    margin: 32px 0;
+  }
+
+  .reserve-form {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .form-input, .form-select, .form-textarea {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    padding: 12px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s;
+    border-radius: 0;
+  }
+
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--terra);
+  }
+
+  .form-textarea {
+    min-height: 90px;
+    resize: vertical;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-style: italic;
+  }
+
+  .form-submit {
+    background: var(--ink);
+    color: var(--cream);
+    border: 1px solid var(--ink);
+    padding: 16px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .form-submit:hover {
+    background: var(--terra);
+    border-color: var(--terra);
+  }
+
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 40px 24px;
+  }
+
+  .form-success-mark {
+    font-family: 'Caveat', cursive;
+    font-size: 60px;
+    color: var(--terra);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .form-success h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+
+  .form-success p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: var(--cream2);
+    padding: 60px 40px 32px;
+    border-top: 1px solid var(--ink2);
+  }
+
+  .footer-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--ink2);
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--cream);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--terra2);
+    font-size: 16px;
+  }
+
+  .footer-socials {
+    display: flex;
+    gap: 14px;
+  }
+
+  .footer-social {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--ink2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cream2);
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+
+  .footer-social:hover {
+    background: var(--terra);
+    border-color: var(--terra);
+    color: var(--cream);
+  }
+
+  .footer-bottom {
+    padding-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+    flex-wrap: wrap;
+    gap: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; height: 64px; }
+    .nav-logo { font-size: 20px; }
+    .nav-links { gap: 18px; }
+    .nav-links li:nth-child(1),
+    .nav-links li:nth-child(2),
+    .nav-links li:nth-child(3),
+    .nav-links li:nth-child(4) { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 50px 24px 60px; }
+    .hero-right { min-height: 360px; }
+    .hero-meta { margin-top: 36px; gap: 18px; }
+    section { padding: 70px 24px; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .menu-grid { grid-template-columns: 1fr; gap: 36px 0; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-tile.wide { grid-column: span 2; }
+    .info-grid { grid-template-columns: 1fr; gap: 48px; }
+    .reserve-grid { grid-template-columns: 1fr; gap: 48px; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-top { flex-direction: column; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    Casa <span class="logo-ornament">fiorella</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#hours">Visit</a></li>
+    <li><a href="#reserve"><button class="btn-reserve">Reserve</button></a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left paper-bg">
+    <span class="hero-eyebrow">~ since 1987 ~</span>
+    <h1>Slow food,<br><em>warm rooms,</em><br>good wine.</h1>
+    <p class="hero-sub">A neighborhood trattoria on the corner of Vine and 8th. We make pasta by hand every morning, fire the pizza oven at noon, and pour wines from small Italian growers.</p>
+    <div class="hero-actions">
+      <a href="#reserve" class="btn-primary">Reserve a table</a>
+      <a href="#menu" class="btn-secondary">View menu</a>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-meta-item">Open today until 10pm</div>
+      <div class="hero-meta-item">Walk-ins welcome</div>
+      <div class="hero-meta-item">Patio seating</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stamp">
+      EST<br>1987<br>·<br>NAPLES
+    </div>
+    <div class="hero-illustration">
+      <div class="plate-wrap">
+        <div class="plate-shadow"></div>
+        <div class="plate"></div>
+        <div class="plate-inner">
+          <div class="pasta">
+            <div class="pasta-circle c1"></div>
+            <div class="pasta-circle c2"></div>
+            <div class="pasta-circle c3"></div>
+            <div class="pasta-circle c4"></div>
+            <div class="pasta-herb h1"></div>
+            <div class="pasta-herb h2"></div>
+            <div class="pasta-herb h3"></div>
+            <div class="pasta-herb h4"></div>
+            <div class="pasta-tomato t1"></div>
+            <div class="pasta-tomato t2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about paper-bg" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text">
+        <span class="section-eyebrow">~ our story ~</span>
+        <h2>From a tiny<br>kitchen in<br><em>Napoli.</em></h2>
+        <p class="lead">My nonna opened Casa Fiorella in 1987 with a wood oven, six tables, and a single recipe for ragù.</p>
+        <p>We're still in the same building. The oven is the same one. The ragù still simmers for eight hours. What's changed is everyone who's worked here, eaten here, gotten engaged here, brought their kids here.</p>
+        <p>We make everything in-house — the pasta, the bread, the gelato, the limoncello. We use small producers for our cheese, our olive oil, our wine. We close on Sundays so the kitchen can rest.</p>
+        <div class="about-sig">— Marco & Elena Fiorella</div>
+        <div class="about-sig-name">Owners · Second generation</div>
+      </div>
+      <div class="about-visual">
+        <div class="about-visual-inner">
+          <div class="bowl-wrap">
+            <div class="bowl-steam s1" style="--x:-30px;"></div>
+            <div class="bowl-steam s2" style="--x:0;"></div>
+            <div class="bowl-steam s3" style="--x:30px;"></div>
+            <div class="bowl-shadow"></div>
+            <div class="bowl">
+              <div class="bowl-rim"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="ornament">
+        <span class="ornament-line"></span>
+        <span class="ornament-mark">~</span>
+        <span class="ornament-line"></span>
+      </div>
+      <span class="section-eyebrow">our selections</span>
+      <h2>The <em>menu</em></h2>
+      <p class="section-sub">Changes with the season. Always handmade.</p>
+    </div>
+
+    <div class="menu-tabs">
+      <button class="menu-tab active">Antipasti</button>
+      <button class="menu-tab">Pasta</button>
+      <button class="menu-tab">Pizza</button>
+      <button class="menu-tab">Secondi</button>
+      <button class="menu-tab">Dolci</button>
+    </div>
+
+    <div class="menu-grid">
+
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Burrata di Andria <span class="tag v">v</span></div>
+          <div class="menu-item-dots"></div>
+          <div class="menu-item-price">$14</div>
+        </div>
+        <p class="menu-item-desc">Creamy burrata, heirloom tomato, basil oil, sea salt, grilled sourdough.</p>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Carpaccio di Manzo</div>
+          <div class="menu-item-dots"></div>
+          <div class="menu-item-price">$18</div>
+        </div>
+        <p class="menu-item-desc">Thinly sliced raw beef, arugula, shaved parmesan, lemon, capers.</p>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Polpette al Sugo</div>
+          <div class="menu-item-dots"></div>
+          <div class="menu-item-price">$16</div>
+        </div>
+        <p class="menu-item-desc">House meatballs in a slow-cooked San Marzano tomato sauce.</p>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Carciofi alla Romana <span class="tag v">v</span></div>
+          <div class="menu-item-dots"></div>
+          <div class="menu-item-price">$13</div>
+        </div>
+        <p class="menu-item-desc">Roman-style braised artichokes with mint and garlic.</p>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Crocchette di Patate <span class="tag">favorite</span></div>
+          <div class="menu-item-dots"></div>
+          <div class="menu-item-price">$11</div>
+        </div>
+        <p class="menu-item-desc">Crispy potato croquettes filled with mozzarella and prosciutto.</p>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Tagliere Casa Fiorella</div>
+          <div class="menu-item-dots"></div>
+          <div class="menu-item-price">$24</div>
+        </div>
+        <p class="menu-item-desc">Chef's selection of cured meats, aged cheeses, olives, honey, and grissini.</p>
+      </div>
+
+    </div>
+
+    <p class="menu-note">All pasta is made fresh daily. Please ask your server about today's specials and wine pairings.</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery paper-bg" id="gallery">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="ornament">
+        <span class="ornament-line"></span>
+        <span class="ornament-mark">~</span>
+        <span class="ornament-line"></span>
+      </div>
+      <span class="section-eyebrow">a few moments</span>
+      <h2>The <em>room</em></h2>
+      <p class="section-sub">Warm light, full tables, soft music in the background.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-tile tile-1">
+        <div class="tile-content">handmade<br>pappardelle</div>
+      </div>
+      <div class="gallery-tile tile-2">
+        <div class="tile-content">herb garden<br>on the patio</div>
+      </div>
+      <div class="gallery-tile wide tile-3">
+        <div class="tile-content">the wood-fired oven at dusk</div>
+      </div>
+      <div class="gallery-tile tile-4">
+        <div class="tile-content">cellar wines<br>by the glass</div>
+      </div>
+      <div class="gallery-tile wide tile-5">
+        <div class="tile-content">friday night, family-style</div>
+      </div>
+      <div class="gallery-tile tile-2">
+        <div class="tile-content">tiramisu, made<br>this morning</div>
+      </div>
+      <div class="gallery-tile tile-1">
+        <div class="tile-content">our nonna's<br>tomato sauce</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS & LOCATION -->
+<section class="info-section" id="hours">
+  <div class="section-inner">
+    <div class="section-head" style="margin-bottom: 56px;">
+      <span class="section-eyebrow" style="color: var(--terra2);">come visit</span>
+      <h2 style="color: var(--cream);">Find <em>us</em></h2>
+    </div>
+
+    <div class="info-grid">
+
+      <div class="info-block">
+        <h3>Hours</h3>
+        <ul class="hours-list">
+          <li><span class="day">Monday</span><span class="time">5pm – 10pm</span></li>
+          <li><span class="day">Tuesday</span><span class="time">5pm – 10pm</span></li>
+          <li><span class="day">Wednesday</span><span class="time">5pm – 10pm</span></li>
+          <li><span class="day">Thursday</span><span class="time">5pm – 11pm</span></li>
+          <li><span class="day">Friday</span><span class="time">5pm – 11pm</span></li>
+          <li><span class="day">Saturday</span><span class="time">12pm – 11pm</span></li>
+          <li><span class="day">Sunday</span><span class="time closed">closed</span></li>
+        </ul>
+      </div>
+
+      <div class="info-block">
+        <h3>Address</h3>
+        <address>
+          <strong>Casa Fiorella</strong><br>
+          812 Vine Street<br>
+          Corner of Vine & 8th<br>
+          Brooklyn, NY 11211
+        </address>
+        <a href="#" class="info-link">Get directions →</a>
+      </div>
+
+      <div class="info-block">
+        <h3>Contact</h3>
+        <p>
+          <strong style="color: var(--cream);">Phone:</strong><br>
+          (718) 555-0142
+        </p>
+        <p style="margin-top: 12px;">
+          <strong style="color: var(--cream);">Email:</strong><br>
+          ciao@casafiorella.com
+        </p>
+        <p style="margin-top: 20px;">
+          <a href="#" class="info-link">View on map →</a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RESERVE -->
+<section class="reserve" id="reserve">
+  <div class="section-inner">
+    <div class="reserve-grid">
+      <div class="reserve-left">
+        <span class="section-eyebrow">~ join us ~</span>
+        <h2>Book a <em>table</em></h2>
+        <p class="section-sub">For parties of 8 or more, please call us directly.</p>
+        <div class="reserve-quote">
+          "A meal at Fiorella's isn't a transaction. It's a couple of hours with people who treat you like family."
+          <div style="font-size: 13px; font-style: normal; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; margin-top: 16px; font-family: 'DM Sans', sans-serif;">— New York Eater</div>
+        </div>
+        <p style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 17px; color: var(--ink2); margin-top: 24px;">
+          We hold a few tables every night for walk-ins. If the booking calendar is full, come by — we'll do our best.
+        </p>
+      </div>
+
+      <form class="reserve-form" id="reserve-form" onsubmit="handleReserve(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-input" required placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input type="tel" class="form-input" required placeholder="(555) 555-5555" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" required placeholder="you@email.com" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Date</label>
+            <input type="date" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Time</label>
+            <select class="form-select" required>
+              <option value="">Select time...</option>
+              <option>5:00 pm</option>
+              <option>5:30 pm</option>
+              <option>6:00 pm</option>
+              <option>6:30 pm</option>
+              <option>7:00 pm</option>
+              <option>7:30 pm</option>
+              <option>8:00 pm</option>
+              <option>8:30 pm</option>
+              <option>9:00 pm</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Party size</label>
+          <select class="form-select" required>
+            <option value="">How many?</option>
+            <option>1 person</option>
+            <option>2 people</option>
+            <option>3 people</option>
+            <option>4 people</option>
+            <option>5 people</option>
+            <option>6 people</option>
+            <option>7 people</option>
+            <option>8+ (please call us)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Special requests</label>
+          <textarea class="form-textarea" placeholder="Allergies, celebrations, seating preferences..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send reservation request</button>
+      </form>
+
+      <div class="form-success" id="reserve-success">
+        <div class="form-success-mark">grazie!</div>
+        <h3>Your request is in.</h3>
+        <p>We'll confirm your table by phone or email within a few hours. We can't wait to see you.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">Casa Fiorella</div>
+        <div class="footer-tagline">~ slow food, since 1987 ~</div>
+      </div>
+      <div class="footer-socials">
+        <a href="#" class="footer-social" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" class="footer-social" aria-label="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="#" class="footer-social" aria-label="Yelp">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 1c.2 0 .4.1.5.2.1.2.2.4.2.6v9.7c0 .4-.2.7-.5.9-.3.1-.7.1-1-.1l-2.7-1.8c-.3-.2-.4-.5-.4-.9l1-7.7c0-.3.2-.6.5-.7.8-.2 1.7-.3 2.4-.2zm5 8.4c.2.2.3.5.2.8l-2 3.5c-.2.3-.5.4-.8.4l-3.7-.4c-.3 0-.6-.2-.7-.5-.1-.3-.1-.7.1-.9l5.8-5.5c.2-.2.5-.3.8-.2.4.2.7.5.9.9.5 1 .8 1.6 1.4 2zm-3 7c.3.1.5.4.5.7v3.7c0 .3-.2.6-.5.7-.5.2-1.2.4-1.9.4-.9 0-1.6-.3-2-.7-.2-.2-.3-.5-.2-.8l1.4-3.7c.1-.3.4-.5.7-.5.6-.1 1.4 0 2 .2zm-7-1.4c.3.1.5.4.5.7v3.7c0 .3-.1.6-.4.7-.3.2-.6.2-.9 0L4 18.5c-.3-.2-.4-.5-.4-.8.2-1.2.7-2.2 1.4-3 .2-.2.5-.3.8-.2l2.2 1.5zm-3-7c.3.1.4.4.4.8v3.7c0 .3-.2.6-.5.7-.3.1-.7.1-.9-.1L1 11.4c-.2-.2-.3-.5-.2-.8.4-1.2 1.1-2.2 1.8-2.7.2-.2.5-.2.8-.1l1.6 1.2z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 CASA FIORELLA — 812 VINE ST, BROOKLYN NY</div>
+      <div>BUILT WITH LOVE · GLUTEN-FREE OPTIONS AVAILABLE</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Menu tab toggle
+  document.querySelectorAll('.menu-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+  // Reserve form
+  function handleReserve(e) {
+    e.preventDefault();
+    document.getElementById('reserve-form').style.display = 'none';
+    document.getElementById('reserve-success').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
